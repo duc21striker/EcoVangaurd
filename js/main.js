@@ -1,5 +1,5 @@
 /* ============================================================
-   GREENROOTS — motion engine
+   ECO-VANGUARD — motion engine
    Everything reacts to scroll: progress bar, parallax layers,
    reveal-on-scroll, counters, word-by-word hero text, marquee.
    ============================================================ */
@@ -79,13 +79,14 @@
   /* ---------- Animated counters ---------- */
   function animateCounter(el) {
     const target = parseFloat(el.dataset.count || "0");
+    const prefix = el.dataset.prefix || "";
     const suffix = el.dataset.suffix || "";
     const dur = 1800;
     const t0 = performance.now();
     function tick(now) {
       const p = Math.min((now - t0) / dur, 1);
       const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased).toLocaleString() + suffix;
+      el.textContent = prefix + Math.round(target * eased).toLocaleString() + suffix;
       if (p < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
@@ -102,7 +103,7 @@
     }, { threshold: 0.6 });
     counters.forEach((el) => cio.observe(el));
   } else {
-    counters.forEach((el) => (el.textContent = Number(el.dataset.count).toLocaleString() + (el.dataset.suffix || "")));
+    counters.forEach((el) => (el.textContent = (el.dataset.prefix || "") + Number(el.dataset.count).toLocaleString() + (el.dataset.suffix || "")));
   }
 
   /* ---------- Progress bars (goals page) ---------- */
